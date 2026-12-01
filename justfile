@@ -1,44 +1,36 @@
 # ---------------------------------------------------------------------------
-# GENERATED FILE — managed by flake-hub (golden-base).
-# Do not edit manually: `nix run .#generate` overwrites it.
-# To change it, edit repo.nix, or the template in the pack that owns it.
+# GENERATED ABOVE THE MARKER — managed by flake-hub (golden-base).
+# `nix run .#generate` rewrites everything down to the marker line.
+# Your own imports and recipes go below the marker. They are kept.
+# To own the whole file, add "justfile" to `unmanaged` in repo.nix.
 # ---------------------------------------------------------------------------
 
-import? 'just/base.just'
+# List every recipe this repo has.
+default:
+    @just --list --unsorted
 
-project := "fantasy-rpg"
+import? 'just/golden.just'
+import? 'just/service.just'
+import? 'just/infra.just'
+import? 'just/docs.just'
+
+# ===== ADD YOUR OWN IMPORTS AND RECIPES BELOW THIS LINE — preserved across regeneration =====
+
 compose := "docker compose -f deploy/compose/compose.yaml"
+# Pinned so a recipe can never reach the homelab cluster by accident.
 kube := "kubectl --context k3d-fantasy-rpg"
+# The real cluster, for the load test and the bot director only. Named so it is never the default.
 homelab := "kubectl --context admin@homelab"
+# Godot is not in the dev shell, so point at the installed app. Override with `just godot=<path> ...`.
 godot := "/Applications/Godot.app/Contents/MacOS/Godot"
-infraDir := "infra/live/dev"
+# The Compose Postgres from `just deps`.
 databaseUrl := "postgres://fantasy:fantasy@localhost:5432/fantasy?sslmode=disable"
+# The Compose Redpanda's listener for the host.
 kafkaBrokers := "localhost:19092"
+# The Compose NATS from `just deps`, core NATS with no auth like the cluster's.
 natsUrl := "nats://localhost:4222"
+# The topics in argocd/redpanda/topics.yaml. Nothing auto-creates them, here or in the cluster.
 topics := "player.session instance.join instance.lifecycle run.ended inventory.applied"
-
-fetch:
-    curl -sSfL https://raw.githubusercontent.com/Fomiller/justfiles/refs/heads/main/base.just > just/base.just
-
-generate:
-    nix run .#generate
-
-build:
-    go build -o bin/ ./src/...
-
-test:
-    go test ./src/... -race -cover
-
-lint:
-    go vet ./src/...
-
-plan-all:
-    doppler run --name-transformer tf-var -- \
-    terragrunt stack run --tf-path terraform --working-dir {{infraDir}} plan
-
-apply-all:
-    doppler run --name-transformer tf-var -- \
-    terragrunt --non-interactive stack run --tf-path terraform --working-dir {{infraDir}} apply
 
 fmt:
     gofmt -w src
@@ -47,6 +39,11 @@ deps:
     {{compose}} up -d --wait postgres redpanda valkey nats
     {{compose}} exec -T redpanda rpk topic create --if-not-exists -X brokers=localhost:9092 {{topics}}
 
+# Run `just instance instance-0 8081` and `just instance instance-1 8082` in two more terminals.
+# All three share the Compose database. To go through the inventory service instead, run
+# `just inventory` and start the others with INVENTORY_URL=http://localhost:8070 in their environment.
+#
+# The world server on 8080, where the client connects.
 dev: migrate
     LOG_FORMAT=text JOIN_TOKEN_KEY=dev-only DATABASE_URL='{{databaseUrl}}' KAFKA_BROKERS='{{kafkaBrokers}}' NATS_URL='{{natsUrl}}' VALKEY_ADDR=localhost:6379 INSTANCES='instance-0=http://localhost:8081=ws://127.0.0.1:8081/instances/instance-0/ws instance-1=http://localhost:8082=ws://127.0.0.1:8082/instances/instance-1/ws' go run ./src/cmd/world-server
 
@@ -56,12 +53,21 @@ instance id port:
 bots n:
     LOG_FORMAT=text go run ./src/cmd/bot -url ws://127.0.0.1:8080/ws -n {{n}} -metrics-addr :9091
 
+# Its API is ClusterIP only, so these exec its own client, which calls localhost. mode is off,
+# fill or fixed. fill keeps humans plus bots at count, fixed runs count bots. The setting lives in
+# a ConfigMap and survives a restart.
+#
+# Set the bot director in the homelab cluster.
 bots-set mode count='0':
     {{homelab}} -n fantasy-rpg exec deploy/fantasy-rpg-bot-director -- /bot-director set {{mode}} {{count}}
 
 bots-status:
     {{homelab}} -n fantasy-rpg exec deploy/fantasy-rpg-bot-director -- /bot-director status
 
+# The tag defaults to the one Kargo last promoted to dev. An empty via goes through the public
+# host and the tunnel.
+#
+# The bot Job in the homelab cluster, `pods` pods of `bots` bots each.
 loadtest pods bots duration='10m' ramp='2' via='http://traefik.traefik.svc.cluster.local' tag='':
     #!/usr/bin/env bash
     set -euo pipefail
@@ -87,6 +93,7 @@ loadtest pods bots duration='10m' ramp='2' via='http://traefik.traefik.svc.clust
     echo "{{pods}} pods x {{bots}} bots, image $tag, via '{{via}}', for {{duration}}"
     kubectl kustomize "$dir" | {{homelab}} apply -f -
 
+# Adds or removes pods in a running test. New pods start their own -duration when they start.
 loadtest-scale pods:
     {{homelab}} -n fantasy-rpg patch job fantasy-rpg-bots --type merge -p '{"spec":{"completions":{{pods}},"parallelism":{{pods}}}}'
 
@@ -120,6 +127,7 @@ k8s-up:
 k8s-down:
     k3d cluster delete fantasy-rpg
 
+# Only the world server. Instances need Agones, which the local cluster does not run.
 deploy-local: k8s-up images
     k3d image import -c fantasy-rpg fantasy-rpg/world-server:dev
     {{kube}} apply -f deploy/kubernetes/world-server.yaml
@@ -129,6 +137,10 @@ deploy-local: k8s-up images
 client:
     {{godot}} --path client/godot --editor
 
+# Imports first. A fresh checkout has no .godot/ class cache, and without it every class_name
+# in the scripts fails to resolve.
+#
+# Run the client against a local world server.
 client-run:
     {{godot}} --headless --path client/godot --import
     {{godot}} --path client/godot

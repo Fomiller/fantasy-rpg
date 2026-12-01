@@ -543,17 +543,17 @@
       },
       "locked": {
         "dir": "golden-base",
-        "lastModified": 1792515926,
-        "narHash": "sha256-L3SBe0VOWSM0Z/OYurzuVAvCWWox9ZqzLccStcPf7TM=",
+        "lastModified": 1796121623,
+        "narHash": "sha256-8DAPoNdsGJ7YOS7YpEL4ixDdERxVO2y3rzZGbenBvno=",
         "owner": "Fomiller",
         "repo": "flake-hub",
-        "rev": "37a542a5a803bdf927d273f9faafcf452cb90ac2",
+        "rev": "9722461739df73cee0a8a4712f99ca372798c6d1",
         "type": "github"
       },
       "original": {
         "dir": "golden-base",
         "owner": "Fomiller",
-        "ref": "refs/tags/golden-base-0.7.1",
+        "ref": "refs/tags/golden-base-0.8.0",
         "repo": "flake-hub",
         "type": "github"
       }
@@ -640,17 +640,17 @@
       },
       "locked": {
         "dir": "golden-docs",
-        "lastModified": 1786973303,
-        "narHash": "sha256-itcIweUdwACOvRzsWioPikraz+lEsdzWG+abfX4MAhY=",
+        "lastModified": 1796121623,
+        "narHash": "sha256-8DAPoNdsGJ7YOS7YpEL4ixDdERxVO2y3rzZGbenBvno=",
         "owner": "Fomiller",
         "repo": "flake-hub",
-        "rev": "5896346a005e4719e41f63b3d593cfb5417ca384",
+        "rev": "9722461739df73cee0a8a4712f99ca372798c6d1",
         "type": "github"
       },
       "original": {
         "dir": "golden-docs",
         "owner": "Fomiller",
-        "ref": "refs/tags/golden-docs-0.2.0",
+        "ref": "refs/tags/golden-docs-0.3.0",
         "repo": "flake-hub",
         "type": "github"
       }
@@ -699,17 +699,17 @@
     "golden-engine_12": {
       "locked": {
         "dir": "golden-engine",
-        "lastModified": 1787493325,
-        "narHash": "sha256-s4iZAP/H2Tbsx7diYfwL5CpAzFKnHadTfSu7vWlit00=",
+        "lastModified": 1796121623,
+        "narHash": "sha256-8DAPoNdsGJ7YOS7YpEL4ixDdERxVO2y3rzZGbenBvno=",
         "owner": "Fomiller",
         "repo": "flake-hub",
-        "rev": "222ecf55e80575efe41a361873025873054785bc",
+        "rev": "9722461739df73cee0a8a4712f99ca372798c6d1",
         "type": "github"
       },
       "original": {
         "dir": "golden-engine",
         "owner": "Fomiller",
-        "ref": "refs/tags/golden-engine-0.5.0",
+        "ref": "refs/tags/golden-engine-0.6.0",
         "repo": "flake-hub",
         "type": "github"
       }
@@ -1079,17 +1079,17 @@
       },
       "locked": {
         "dir": "golden-infra",
-        "lastModified": 1792512921,
-        "narHash": "sha256-vqYvxeU+Gkx/qQAxIDNJuCGizGCvCMYKC0n/SXTE2jI=",
+        "lastModified": 1796121623,
+        "narHash": "sha256-8DAPoNdsGJ7YOS7YpEL4ixDdERxVO2y3rzZGbenBvno=",
         "owner": "Fomiller",
         "repo": "flake-hub",
-        "rev": "912d5f03f1b420dba297ff90b2e27328c9350d87",
+        "rev": "9722461739df73cee0a8a4712f99ca372798c6d1",
         "type": "github"
       },
       "original": {
         "dir": "golden-infra",
         "owner": "Fomiller",
-        "ref": "refs/tags/golden-infra-0.7.0",
+        "ref": "refs/tags/golden-infra-0.8.0",
         "repo": "flake-hub",
         "type": "github"
       }
@@ -1124,17 +1124,17 @@
       },
       "locked": {
         "dir": "golden-service",
-        "lastModified": 1792759910,
-        "narHash": "sha256-A93IfJGckl2oaWIDhSaBarN3ap0OzACks7rNfsVpuww=",
+        "lastModified": 1796121623,
+        "narHash": "sha256-8DAPoNdsGJ7YOS7YpEL4ixDdERxVO2y3rzZGbenBvno=",
         "owner": "Fomiller",
         "repo": "flake-hub",
-        "rev": "87d69fc7b52d69d84b042bcb3bd26611ef69ebee",
+        "rev": "9722461739df73cee0a8a4712f99ca372798c6d1",
         "type": "github"
       },
       "original": {
         "dir": "golden-service",
         "owner": "Fomiller",
-        "ref": "refs/tags/golden-service-0.7.0",
+        "ref": "refs/tags/golden-service-0.8.0",
         "repo": "flake-hub",
         "type": "github"
       }
