@@ -1079,17 +1079,17 @@
       },
       "locked": {
         "dir": "golden-infra",
-        "lastModified": 1796121623,
-        "narHash": "sha256-8DAPoNdsGJ7YOS7YpEL4ixDdERxVO2y3rzZGbenBvno=",
+        "lastModified": 1796127000,
+        "narHash": "sha256-IBfbsqu7scynfaQPdVDNAy6bXG54jYQgdRYevGDaNUg=",
         "owner": "Fomiller",
         "repo": "flake-hub",
-        "rev": "9722461739df73cee0a8a4712f99ca372798c6d1",
+        "rev": "1d749d85bb83e182441b70093a7f4a6c0429c55b",
         "type": "github"
       },
       "original": {
         "dir": "golden-infra",
         "owner": "Fomiller",
-        "ref": "refs/tags/golden-infra-0.8.0",
+        "ref": "refs/tags/golden-infra-0.9.0",
         "repo": "flake-hub",
         "type": "github"
       }
