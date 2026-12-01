@@ -407,17 +407,17 @@
       },
       "locked": {
         "dir": "golden-argocd",
-        "lastModified": 1788139449,
-        "narHash": "sha256-2AeGReyPeTqqy180JOcL9nqrTOgiMy4HVPnxnl+Bcw4=",
+        "lastModified": 1796127000,
+        "narHash": "sha256-IBfbsqu7scynfaQPdVDNAy6bXG54jYQgdRYevGDaNUg=",
         "owner": "Fomiller",
         "repo": "flake-hub",
-        "rev": "adff433a3007c8fbe05d5b3fcd04b952ae0db030",
+        "rev": "1d749d85bb83e182441b70093a7f4a6c0429c55b",
         "type": "github"
       },
       "original": {
         "dir": "golden-argocd",
         "owner": "Fomiller",
-        "ref": "refs/tags/golden-argocd-0.20.0",
+        "ref": "refs/tags/golden-argocd-0.21.0",
         "repo": "flake-hub",
         "type": "github"
       }
